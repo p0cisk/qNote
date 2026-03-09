@@ -1,8 +1,7 @@
 import sys
-from qgis.PyQt.QtWidgets import QTextEdit, QDialog, QToolTip
-from qgis.PyQt.QtCore import QEvent
-from qgis.PyQt.QtGui import QTextCursor
-from qgis.PyQt.Qt import QDesktopServices, QUrl, QApplication, Qt, QBrush, QTextCharFormat
+from qgis.PyQt.QtWidgets import QTextEdit, QDialog, QToolTip, QApplication
+from qgis.PyQt.QtCore import QEvent, Qt, QUrl
+from qgis.PyQt.QtGui import QTextCursor, QDesktopServices, QBrush, QTextCharFormat
 from qgis.PyQt import uic
 from os import path
 
@@ -16,12 +15,12 @@ class QTextEditEnhanced(QTextEdit):
         self.link_window = uic.loadUi(path.join(pluginPath, "ui/ui_hyperlink.ui"))
 
     def event(self, e):
-        if e.type() == QEvent.ToolTip:
+        if e.type() == QEvent.Type.ToolTip:
             pos = e.pos()
             pos.setX(pos.x() - self.viewportMargins().left())
             pos.setY(pos.y() - self.viewportMargins().top())
             cursor = self.cursorForPosition(pos)
-            cursor.select(QTextCursor.WordUnderCursor)
+            cursor.select(QTextCursor.SelectionType.WordUnderCursor)
             text = self.anchorAt(e.pos())
             if text:
                 QToolTip.showText(e.globalPos(), f"{text} [Ctrl + click]" )
@@ -32,7 +31,7 @@ class QTextEditEnhanced(QTextEdit):
 
     def mouseMoveEvent(self, e): 
         if self.anchorAt(e.pos()):
-            QApplication.setOverrideCursor(Qt.PointingHandCursor)
+            QApplication.setOverrideCursor(Qt.CursorShape.PointingHandCursor)
         else:
             self.restoreDefaultCursor()
         super().mouseMoveEvent(e)
@@ -42,7 +41,7 @@ class QTextEditEnhanced(QTextEdit):
         self.restoreDefaultCursor()
 
     def mousePressEvent(self, e):
-        if e.button() == Qt.RightButton:
+        if e.button() == Qt.MouseButton.RightButton:
             menu = self.createStandardContextMenu()
             menu.addSeparator()
             addHyperLinkAction = menu.addAction("Add Hyperlink")
@@ -52,7 +51,7 @@ class QTextEditEnhanced(QTextEdit):
         super().mousePressEvent(e)
 
     def mouseReleaseEvent(self, e):
-        if e.modifiers() == Qt.ControlModifier:
+        if e.modifiers() == Qt.Modifier.CTRL:
             url = QUrl.fromLocalFile(self.anchorAt(e.pos()))
             QDesktopServices.openUrl(url)
         super().mouseReleaseEvent(e)
@@ -64,7 +63,7 @@ class QTextEditEnhanced(QTextEdit):
     def showAddHyperLinkUi(self):
         self.link_window.eText.setText(self.textCursor().selectedText())
         self.link_window.eLink.clear()
-        if self.link_window.exec_() == QDialog.Accepted:
+        if self.link_window.exec() == QDialog.DialogCode.Accepted:
             linkName = self.link_window.eText.text()
             linkAddress = self.link_window.eLink.text()
             cursor = self.textCursor()

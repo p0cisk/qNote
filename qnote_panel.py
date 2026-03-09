@@ -1,8 +1,12 @@
 # -*- coding: utf-8 -*-
 
-from qgis.PyQt.QtWidgets import QDockWidget, QAction
+from qgis.PyQt.QtWidgets import QDockWidget
+try:
+    from qgis.PyQt.QtWidgets import QAction
+except ImportError:
+    from qgis.PyQt.QtGui import QAction
 from qgis.PyQt.QtGui import QIcon, QFont, QTextListFormat
-from qgis.PyQt.Qt import Qt
+from qgis.PyQt.QtCore import Qt
 from qgis.PyQt import uic
 from os import path
 
@@ -64,10 +68,10 @@ class MainPanel(QDockWidget, FORM_CLASS):
         self.edit.showAddHyperLinkUi()
     
     def setBold(self):
-        if self.edit.fontWeight() == QFont.Bold:
-            self.edit.setFontWeight(QFont.Normal)
+        if self.edit.fontWeight() == QFont.Weight.Bold:
+            self.edit.setFontWeight(QFont.Weight.Normal)
         else:
-            self.edit.setFontWeight(QFont.Bold)
+            self.edit.setFontWeight(QFont.Weight.Bold)
     
     def setItalic(self):
         state = self.edit.fontItalic()
@@ -84,8 +88,8 @@ class MainPanel(QDockWidget, FORM_CLASS):
 
     def setBulletList(self):
         cursor = self.edit.textCursor()
-        cursor.insertList(QTextListFormat.ListDisc)
+        cursor.insertList(QTextListFormat.Style.ListDisc)
 
     def setNumberList(self):
         cursor = self.edit.textCursor()
-        cursor.insertList(QTextListFormat.ListDecimal)
+        cursor.insertList(QTextListFormat.Style.ListDecimal)

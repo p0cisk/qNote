@@ -11,9 +11,9 @@
 [general]
 name=qNote
 qgisMinimumVersion=3.0
-qgisMaximumVersion=3.99
+qgisMaximumVersion=4.99
 description=Save notes in QGIS projects
-version=2.3
+version=2.4
 about=qNote is plugin for saving text notes in QGIS project files, basic HTML-formatting and hyperlinks are supported
 
 # end of mandatory metadata
@@ -22,6 +22,8 @@ about=qNote is plugin for saving text notes in QGIS project files, basic HTML-fo
 
 # Uncomment the following line and add your changelog entries:
 changelog=
+    2.4
+    - port to Qt6/QGIS 4.0
     2.3
     - fix mouse pointer behaviour
 

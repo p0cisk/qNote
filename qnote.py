@@ -43,7 +43,7 @@ class qNote(object):
         self.iface.newProjectCreated.connect(self.clearEdit)
         
         self.dock = MainPanel()
-        self.iface.addDockWidget(Qt.BottomDockWidgetArea, self.dock)
+        self.iface.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.dock)
         
         self.loadData()
 
@@ -52,7 +52,7 @@ class qNote(object):
         del self.dock
 
     def run(self):
-        self.iface.addDockWidget(Qt.BottomDockWidgetArea, self.dock)
+        self.iface.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.dock)
         self.loadData()
 
     def saveData(self):
